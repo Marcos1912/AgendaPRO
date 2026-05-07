@@ -1,0 +1,306 @@
+/* src/pages/Dashboard/Dashboard.css */
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ── Metric Cards ── */
+.dash-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 480px) {
+  .dash-metrics {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+}
+
+.metric-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.metric-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+}
+
+.metric-card.mc-agendamentos::before { background: var(--gradient-main); }
+.metric-card.mc-faturamento::before { background: linear-gradient(90deg, #10b981, #06b6d4); }
+.metric-card.mc-clientes::before { background: linear-gradient(90deg, #f59e0b, #ef4444); }
+.metric-card.mc-faltas::before { background: linear-gradient(90deg, #ef4444, #6b7280); }
+
+.metric-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+.metric-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.mc-agendamentos .metric-icon { background: rgba(139, 92, 246, 0.15); }
+.mc-faturamento .metric-icon { background: rgba(16, 185, 129, 0.15); }
+.mc-clientes .metric-icon { background: rgba(245, 158, 11, 0.15); }
+.mc-faltas .metric-icon { background: rgba(239, 68, 68, 0.15); }
+
+.metric-info {
+  flex: 1;
+}
+
+.metric-info label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.metric-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--text-primary);
+}
+
+.metric-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+@media (max-width: 480px) {
+  .metric-card {
+    padding: 12px;
+    gap: 10px;
+  }
+  .metric-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+  .metric-value {
+    font-size: 1.25rem;
+  }
+  .metric-info label {
+    font-size: 0.65rem;
+  }
+  .metric-sub {
+    font-size: 0.65rem;
+  }
+}
+
+/* ── Grid inferior ── */
+.dash-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Próximos Atendimentos ── */
+.dash-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.dash-section-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dash-section-header h3 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.dash-section-body {
+  padding: 0;
+}
+
+.dash-appointment {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.dash-appointment:last-child {
+  border-bottom: none;
+}
+
+.dash-appointment:hover {
+  background: var(--bg-card-hover);
+}
+
+.dash-appt-time {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-light);
+  min-width: 50px;
+  flex-shrink: 0;
+}
+
+.dash-appt-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.dash-appt-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dash-appt-service {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* ── Chart placeholder ── */
+.dash-chart-area {
+  padding: 20px;
+}
+
+.chart-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 160px;
+}
+
+.chart-bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.chart-bar {
+  width: 100%;
+  max-width: 36px;
+  border-radius: 6px 6px 0 0;
+  background: var(--gradient-main);
+  transition: height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  min-height: 4px;
+}
+
+.chart-bar:hover {
+  opacity: 0.8;
+}
+
+.chart-bar-label {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.chart-bar-value {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+/* ── Serviços top ── */
+.top-service {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.top-service:last-child { border-bottom: none; }
+
+.top-service-rank {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bg-card-hover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--accent-light);
+  flex-shrink: 0;
+}
+
+.top-service-info {
+  flex: 1;
+}
+
+.top-service-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.top-service-bar {
+  height: 4px;
+  border-radius: 99px;
+  background: var(--bg-card-hover);
+  margin-top: 6px;
+  overflow: hidden;
+}
+
+.top-service-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--gradient-main);
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.top-service-count {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.dash-empty {
+  padding: 32px 20px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}

@@ -1,0 +1,581 @@
+/* src/pages/Agenda/Agenda.css — Agenda Vertical Híbrida v2 */
+
+/* ══════════════════════════════════════════════════════
+   SUPER_ADMIN — Calendário de Recebimentos
+══════════════════════════════════════════════════════ */
+
+/* Sumário de cobranças do dia */
+.sa-billing-summary {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 0 16px 4px;
+  padding: 12px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  flex-wrap: wrap;
+}
+
+.sa-billing-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 100px;
+  align-items: center;
+}
+
+.sa-billing-kpi__label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.sa-billing-kpi__val {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.sa-billing-kpi__val--green { color: #34d399; }
+.sa-billing-kpi__val--red   { color: #f87171; }
+
+.sa-billing-sep {
+  width: 1px;
+  height: 36px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+/* Filter pills SA — row of status buttons */
+.sa-status-strip {
+  flex-wrap: wrap !important;
+}
+
+.sa-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border-radius: 99px;
+  font-family: var(--font);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.sa-filter-pill:hover {
+  border-color: var(--pill-cor, var(--accent));
+  color: var(--pill-cor, var(--accent-light));
+  background: rgba(139,92,246,0.05);
+}
+
+.sa-filter-pill--active {
+  background: color-mix(in srgb, var(--pill-cor, var(--accent)) 12%, transparent);
+  border-color: var(--pill-cor, var(--accent));
+  color: var(--pill-cor, var(--accent-light));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--pill-cor, var(--accent)) 30%, transparent);
+}
+
+.sa-filter-pill__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 99px;
+  font-size: 0.65rem;
+  font-weight: 900;
+  background: rgba(255,255,255,0.08);
+}
+
+/* Billing card modifier — slot-card--billing */
+.slot-card--billing {
+  cursor: pointer;
+}
+
+.slot-card--billing .slot-card__avatar {
+  /* Avatar usa o gradiente do plano (injetado via style inline) */
+  font-size: 0.65rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+}
+
+.slot-card--billing .slot-card__status-dot {
+  /* Já gerenciado pelo --slot-color inline */
+  flex-shrink: 0;
+}
+
+/* ── Date-group timeline (SA) ── */
+.sa-date-group {
+  align-items: flex-start !important;
+}
+
+/* Eixo de data largo o suficiente para o texto do dia */
+.sa-tl-date {
+  min-width: 130px !important;
+  width: 130px !important;
+  padding-top: 4px;
+}
+
+.sa-date-label {
+  font-size: 0.7rem !important;
+  font-weight: 800 !important;
+  white-space: normal !important;
+  line-height: 1.3 !important;
+  text-transform: capitalize;
+  color: var(--text-secondary) !important;
+}
+
+/* Cards empilhados verticalmente dentro do grupo */
+.sa-date-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 8px;
+}
+
+/* Texto de tenure "Ativo há X meses" */
+.sa-tenure-text {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--accent-light);
+  letter-spacing: 0.02em;
+  margin-top: 1px;
+}
+
+/* Badge pill de status (substitui o dot) */
+.sa-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  border: 1px solid;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ── Page wrapper ── */
+.agenda-page-v2 {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-height: calc(100vh - 120px);
+  padding-bottom: 100px;
+  background: var(--bg-primary);
+}
+
+/* ── Ribbon de datas ── */
+.weekly-ribbon-v2 {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 16px 16px 12px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.weekly-ribbon-v2::-webkit-scrollbar { display: none; }
+
+.day-pill {
+  flex: 0 0 60px;
+  height: 76px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+  gap: 4px;
+}
+.day-pill:hover { border-color: var(--border-hover); }
+.day-pill--active {
+  background: var(--gradient-main);
+  border-color: transparent;
+  box-shadow: var(--shadow-glow);
+}
+
+.day-pill__name {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+.day-pill--active .day-pill__name { color: rgba(255,255,255,0.7); }
+
+.day-pill__num {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+}
+.day-pill--active .day-pill__num { color: #fff; }
+
+/* ── Filtro de profissionais ── */
+.prof-filter-strip {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 4px 16px 14px;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--border);
+}
+.prof-filter-strip::-webkit-scrollbar { display: none; }
+
+.prof-avatar-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 60px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.prof-avatar-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+.prof-avatar-btn--active .prof-avatar-circle {
+  background: var(--gradient-main);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 4px 16px var(--accent-glow);
+}
+
+.prof-avatar-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  max-width: 58px;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: var(--transition);
+}
+.prof-avatar-btn--active .prof-avatar-label { color: var(--accent-light); }
+
+/* ── Timeline ── */
+.hybrid-timeline {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 16px 0;
+  gap: 0;
+}
+
+.timeline-closed-msg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 60px 20px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.timeline-closed-msg span:first-child { font-size: 2.5rem; }
+
+/* ── Linha de slot (hora + conteúdo) ── */
+.tl-row {
+  display: flex;
+  align-items: flex-start;
+  min-height: 52px;
+}
+
+.tl-time {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  width: 64px;
+  padding-top: 14px;
+}
+
+.tl-time__label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.tl-time__line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.tl-content {
+  flex: 1;
+  padding: 6px 0 6px 12px;
+}
+
+/* ── Card Ocupado ── */
+.slot-card {
+  width: 100%;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: var(--font);
+  text-align: left;
+}
+
+.slot-card--occupied {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--slot-color, var(--accent));
+  overflow: hidden;
+  animation: slideInCard 0.2s ease;
+}
+
+.slot-card--occupied:hover {
+  border-color: var(--slot-color, var(--accent));
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.slot-card--expanded {
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+.slot-card__main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+}
+
+.slot-card__avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(139, 92, 246, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--accent-light);
+  flex-shrink: 0;
+}
+
+.slot-card__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.slot-card__client {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.slot-card__meta {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.slot-card__status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.slot-card__chevron {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+
+/* ── Área expandida ── */
+.slot-card__expanded {
+  border-top: 1px solid var(--border);
+  padding: 14px;
+  animation: expandDown 0.2s ease;
+}
+
+@keyframes expandDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.slot-card__details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.slot-card__detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.slot-card__detail-item--full {
+  grid-column: 1 / -1;
+}
+
+.detail-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+}
+
+.detail-value {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.slot-card__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.slot-action-btn {
+  flex: 1;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition);
+}
+
+.slot-action-btn--edit {
+  background: rgba(255,255,255,0.06);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+.slot-action-btn--edit:hover {
+  background: rgba(255,255,255,0.1);
+  color: var(--text-primary);
+}
+
+.slot-action-btn--finish {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--status-confirmado);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+.slot-action-btn--finish:hover {
+  background: rgba(16, 185, 129, 0.25);
+}
+
+/* ── Card Vazio ── */
+.slot-card--empty {
+  background: transparent;
+  border: 1px dashed rgba(255,255,255,0.07);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  color: var(--text-muted);
+  min-height: 40px;
+}
+
+.slot-card--empty:hover {
+  border-color: rgba(139, 92, 246, 0.4);
+  background: rgba(139, 92, 246, 0.05);
+  color: var(--accent-light);
+}
+
+.slot-empty__icon {
+  font-size: 1.1rem;
+  font-weight: 300;
+  line-height: 1;
+  color: inherit;
+}
+
+.slot-empty__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: inherit;
+}
+
+/* ── FAB ── */
+.fab {
+  position: fixed;
+  bottom: 24px;
+  right: 20px;
+  background: var(--gradient-main);
+  color: white;
+  padding: 14px 22px;
+  border-radius: 99px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font);
+  font-size: 0.875rem;
+  font-weight: 700;
+  box-shadow: 0 8px 28px var(--accent-glow);
+  cursor: pointer;
+  transition: var(--transition);
+  z-index: 100;
+  border: none;
+}
+
+.fab:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 12px 36px var(--accent-glow);
+}
+
+.fab:active { transform: scale(0.96); }
+
+@keyframes slideInCard {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@media (max-width: 480px) {
+  .fab span:last-child { display: none; }
+  .fab { padding: 18px; border-radius: 50%; }
+  .slot-card__details-grid { grid-template-columns: 1fr; }
+}

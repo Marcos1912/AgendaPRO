@@ -1,0 +1,401 @@
+:root {
+  --pwa-primary: #8b5cf6; /* violet-500 */
+  --pwa-bg: #000000;
+  --pwa-surface: #18181b; /* zinc-900 */
+  --pwa-surface-hover: #27272a; /* zinc-800 */
+  --pwa-text-primary: #f8fafc;
+  --pwa-text-secondary: #a1a1aa;
+  --pwa-border: #27272a;
+}
+
+.pwa-container {
+  background-color: var(--pwa-bg);
+  color: var(--pwa-text-primary);
+  min-height: 100vh;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.pwa-header {
+  padding: 24px 20px;
+  position: sticky;
+  top: 0;
+  background: var(--pwa-bg);
+  z-index: 10;
+  border-bottom: 1px solid var(--pwa-border);
+}
+
+.pwa-step-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.pwa-step-subtitle {
+  font-size: 0.875rem;
+  color: var(--pwa-text-secondary);
+}
+
+.pwa-content-area {
+  flex: 1;
+  padding: 20px;
+}
+
+/* Animations for Step Transitions */
+.pwa-step-transition {
+  animation: slideInRight 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Cards de Serviço */
+.pwa-service-card {
+  background: var(--pwa-surface);
+  border: 1px solid var(--pwa-border);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pwa-service-card:active {
+  transform: scale(0.98);
+}
+
+.pwa-service-card.selected {
+  border-color: var(--pwa-primary);
+  background: rgba(139, 92, 246, 0.1);
+}
+
+.pwa-service-title {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.pwa-service-price {
+  color: var(--pwa-primary);
+  font-weight: 700;
+}
+
+/* Avatares de Profissional */
+.pwa-prof-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 16px;
+}
+
+.pwa-prof-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pwa-prof-card:active {
+  transform: scale(0.95);
+}
+
+.pwa-prof-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--pwa-surface);
+  border: 2px solid var(--pwa-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--pwa-text-secondary);
+  transition: all 0.2s;
+}
+
+.pwa-prof-card.selected .pwa-prof-avatar {
+  border-color: var(--pwa-primary);
+  background: var(--pwa-primary);
+  color: white;
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+}
+
+.pwa-prof-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--pwa-text-secondary);
+}
+
+.pwa-prof-card.selected .pwa-prof-name {
+  color: var(--pwa-primary);
+}
+
+/* Agenda Inteligente */
+.pwa-days-ribbon {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 16px;
+  scrollbar-width: none; /* Firefox */
+}
+
+.pwa-days-ribbon::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+.pwa-day-btn {
+  flex-shrink: 0;
+  width: 64px;
+  height: 80px;
+  border-radius: 16px;
+  background: var(--pwa-surface);
+  border: 1px solid var(--pwa-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pwa-day-btn.selected {
+  background: var(--pwa-primary);
+  border-color: var(--pwa-primary);
+  color: white;
+}
+
+.pwa-day-btn .day-name {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+.pwa-day-btn .day-num {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.pwa-times-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.pwa-time-btn {
+  background: var(--pwa-surface);
+  border: 1px solid var(--pwa-border);
+  border-radius: 12px;
+  padding: 14px 0;
+  text-align: center;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pwa-time-btn:active {
+  transform: scale(0.95);
+}
+
+.pwa-time-btn.selected {
+  background: var(--pwa-primary);
+  border-color: var(--pwa-primary);
+  color: white;
+}
+
+/* Inputs & Forms */
+.pwa-input-group {
+  margin-bottom: 20px;
+}
+
+.pwa-label {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--pwa-text-secondary);
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.pwa-input {
+  width: 100%;
+  background: var(--pwa-surface);
+  border: 1px solid var(--pwa-border);
+  color: var(--pwa-text-primary);
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.pwa-input:focus {
+  border-color: var(--pwa-primary);
+}
+
+/* OTP Inputs */
+.pwa-otp-container {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin: 32px 0;
+}
+
+.pwa-otp-input {
+  width: 60px;
+  height: 70px;
+  background: var(--pwa-surface);
+  border: 2px solid var(--pwa-border);
+  border-radius: 12px;
+  font-size: 2rem;
+  font-weight: 800;
+  text-align: center;
+  color: var(--pwa-text-primary);
+  outline: none;
+  transition: all 0.2s;
+}
+
+.pwa-otp-input:focus {
+  border-color: var(--pwa-primary);
+  background: rgba(139, 92, 246, 0.05);
+}
+
+/* Fix Bottom Bar */
+.pwa-bottom-bar {
+  position: sticky;
+  bottom: 0;
+  background: var(--pwa-bg);
+  padding: 20px;
+  border-top: 1px solid var(--pwa-border);
+  display: flex;
+  gap: 16px;
+}
+
+.pwa-btn {
+  flex: 1;
+  padding: 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pwa-btn:active {
+  opacity: 0.8;
+}
+
+.pwa-btn-primary {
+  background: var(--pwa-primary);
+  color: white;
+}
+
+.pwa-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pwa-btn-secondary {
+  background: var(--pwa-surface);
+  color: var(--pwa-text-primary);
+  border: 1px solid var(--pwa-border);
+}
+
+.pwa-btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Messages */
+.pwa-error-msg {
+  color: #ef4444;
+  font-size: 0.875rem;
+  text-align: center;
+  margin-top: 12px;
+  padding: 12px;
+  background: rgba(239, 68, 68, 0.1);
+  border-radius: 8px;
+}
+
+.pwa-timer-msg {
+  color: var(--pwa-text-secondary);
+  font-size: 0.875rem;
+  text-align: center;
+  margin-top: 16px;
+}
+
+/* Radio Buttons para Seleção de Perfil */
+.pwa-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.pwa-radio-btn {
+  background: var(--pwa-surface);
+  border: 1px solid var(--pwa-border);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: left;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--pwa-text-primary);
+}
+
+.pwa-radio-btn:active {
+  transform: scale(0.98);
+}
+
+.pwa-radio-btn.selected {
+  background: rgba(139, 92, 246, 0.1);
+  border-color: var(--pwa-primary);
+  color: var(--pwa-primary);
+}
+
+.pwa-radio-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--pwa-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.pwa-radio-btn.selected .pwa-radio-circle {
+  border-color: var(--pwa-primary);
+}
+
+.pwa-radio-btn.selected .pwa-radio-circle::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  background: var(--pwa-primary);
+  border-radius: 50%;
+}

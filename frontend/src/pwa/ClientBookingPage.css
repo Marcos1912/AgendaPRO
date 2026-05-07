@@ -1,0 +1,587 @@
+/* src/pwa/ClientBookingPage.css */
+
+.cbp-container {
+  min-height: 100vh;
+  background-color: #0f172a; /* Dark Mode Background */
+  color: #f8fafc;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ── Header ── */
+.cbp-header {
+  padding: 2.5rem 1.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background: linear-gradient(180deg, rgba(30,41,59,0.8) 0%, rgba(15,23,42,1) 100%);
+}
+
+.cbp-logo-img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.cbp-header h1 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin: 0 0 0.5rem 0;
+  letter-spacing: -0.02em;
+}
+
+.cbp-address {
+  color: #94a3b8;
+  font-size: 0.85rem;
+  margin: 0 0 1rem 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cbp-btn-gallery {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cbp-btn-gallery:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ── Main Content ── */
+.cbp-main {
+  flex: 1;
+  padding: 1.5rem 1rem 8rem; /* Padding bottom for sticky footer */
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.cbp-section h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #e2e8f0;
+}
+
+/* ── Professionals Scroll ── */
+.cbp-prof-scroll {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  scrollbar-width: none;
+}
+.cbp-prof-scroll::-webkit-scrollbar { display: none; }
+
+.cbp-prof-card {
+  flex: 0 0 auto;
+  width: 140px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 20px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.cbp-prof-card--active {
+  background: rgba(6, 182, 212, 0.1);
+  border-color: transparent;
+  box-shadow: 0 0 0 2px #06b6d4, 0 4px 12px rgba(6, 182, 212, 0.2);
+}
+
+.cbp-prof-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 0.75rem;
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.cbp-prof-avatar--fallback {
+  background: #1e293b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+}
+
+.cbp-prof-card--active .cbp-prof-avatar {
+  border-color: #06b6d4;
+}
+
+.cbp-prof-card--active .cbp-prof-avatar--fallback {
+  color: #06b6d4;
+}
+
+.cbp-prof-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin-bottom: 0.75rem;
+}
+
+.cbp-prof-portfolio-btn {
+  background: transparent;
+  border: 1px solid #475569;
+  color: #94a3b8;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cbp-prof-card:hover .cbp-prof-portfolio-btn {
+  border-color: #64748b;
+  color: #cbd5e1;
+}
+
+/* ── Services Scroll ── */
+.cbp-services-scroll {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  scrollbar-width: none;
+}
+.cbp-services-scroll::-webkit-scrollbar { display: none; }
+
+.cbp-service-pill {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 20px;
+  padding: 1rem 1.25rem;
+  min-width: 220px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.cbp-service-pill--active {
+  background: rgba(6, 182, 212, 0.1);
+  border-color: transparent;
+  box-shadow: 0 0 0 2px #06b6d4, 0 4px 12px rgba(6, 182, 212, 0.2);
+}
+
+.cbp-sp-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cbp-sp-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.cbp-service-pill--active .cbp-sp-name {
+  color: #22d3ee;
+}
+
+.cbp-sp-duracao {
+  font-size: 0.75rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.cbp-sp-price {
+  font-size: 1rem;
+  color: #e2e8f0;
+  font-weight: 800;
+}
+
+/* ── Days Ribbon ── */
+.cbp-days-ribbon {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.25rem;
+  scrollbar-width: none;
+}
+.cbp-days-ribbon::-webkit-scrollbar { display: none; }
+
+.cbp-day-btn {
+  flex: 0 0 auto;
+  width: 64px;
+  height: 76px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cbp-day-btn--active {
+  background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+  border-color: transparent;
+  color: white;
+  box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+}
+
+.cbp-day-name {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.cbp-day-btn--active .cbp-day-name {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.cbp-day-num {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.cbp-day-btn--active .cbp-day-num {
+  color: white;
+}
+
+/* ── Times Grid ── */
+.cbp-times-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 0.75rem;
+}
+
+.cbp-time-btn {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 0.75rem 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cbp-time-btn--active {
+  background: rgba(6, 182, 212, 0.1);
+  border-color: transparent;
+  color: #22d3ee;
+  box-shadow: 0 0 0 2px #06b6d4, 0 4px 12px rgba(6, 182, 212, 0.2);
+}
+
+/* ── Inputs ── */
+.cbp-form-wrapper {
+  max-width: 450px;
+  margin: 0 auto;
+}
+
+.cbp-input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.cbp-input-icon {
+  position: absolute;
+  left: 1rem;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.mt-3 {
+  margin-top: 1rem;
+}
+
+.cbp-input {
+  width: 100%;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 20px;
+  padding: 1.25rem 1rem;
+  font-size: 1rem;
+  color: #f8fafc;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.cbp-input--with-icon {
+  padding-left: 3rem;
+}
+
+.cbp-input::placeholder {
+  color: #64748b;
+}
+
+.cbp-input:focus {
+  background: #25334a;
+  border-color: transparent;
+  box-shadow: 0 0 0 2px #06b6d4;
+}
+
+/* ── Sticky Bottom ── */
+.cbp-sticky-bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1rem 1.5rem 1.5rem;
+  background: linear-gradient(0deg, rgba(15,23,42,1) 60%, rgba(15,23,42,0) 100%);
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+}
+
+.cbp-submit-btn {
+  width: 100%;
+  max-width: 450px;
+  background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 1.25rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  box-shadow: 0 8px 30px rgba(6, 182, 212, 0.4);
+  transition: all 0.2s ease;
+}
+
+.cbp-submit-btn:disabled {
+  background: #1e293b;
+  color: #64748b;
+  border: 1px solid #334155;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.cbp-submit-btn:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+.cbp-spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: cbp-spin 1s linear infinite;
+}
+
+@keyframes cbp-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Success State ── */
+.cbp-success-state {
+  position: fixed;
+  inset: 0;
+  background: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 2rem;
+  text-align: center;
+  animation: fadeIn 0.4s ease;
+}
+
+.cbp-success-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 400px;
+}
+
+.cbp-success-icon-wrapper {
+  width: 100px;
+  height: 100px;
+  background: rgba(16, 185, 129, 0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2rem;
+  animation: scaleInBounce 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.cbp-success-icon {
+  font-size: 3.5rem;
+  line-height: 1;
+}
+
+.cbp-success-content h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #f8fafc;
+  margin-bottom: 0.75rem;
+  opacity: 0;
+  animation: slideUp 0.5s ease 0.3s forwards;
+}
+
+.cbp-success-content p {
+  font-size: 1.05rem;
+  color: #94a3b8;
+  line-height: 1.5;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: slideUp 0.5s ease 0.4s forwards;
+}
+
+.cbp-btn-reset {
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  opacity: 0;
+  animation: slideUp 0.5s ease 0.5s forwards;
+}
+
+.cbp-btn-reset:hover {
+  background: #334155;
+  border-color: #475569;
+}
+
+/* ── Animations ── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleInBounce {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* -- Portfolio Modal -- */
+.cbp-portfolio-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(8px);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 0.3s ease;
+}
+
+.cbp-pm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0f172a;
+}
+
+.cbp-pm-header h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #f8fafc;
+  margin: 0;
+}
+
+.cbp-pm-close {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: white;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.cbp-pm-content {
+  flex: 1;
+  padding: 1.5rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.cbp-pm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.cbp-pm-img-wrapper {
+  aspect-ratio: 4/5;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #1e293b;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+.cbp-pm-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cbp-pm-hint {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.9rem;
+  padding: 1rem;
+  background: #1e293b;
+  border-radius: 12px;
+  border: 1px solid #334155;
+  margin-top: auto;
+}
+

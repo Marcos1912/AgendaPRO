@@ -1,0 +1,546 @@
+/* src/pages/Clientes/Clientes.css */
+
+/* ── Super Admin: badges de plano e pagamento ── */
+.sa-plan-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 12px;
+  border-radius: 99px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.sa-plan-pill--pro {
+  background: rgba(139, 92, 246, 0.15);
+  color: var(--accent-light);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+.sa-plan-pill--starter {
+  background: rgba(16, 185, 129, 0.12);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.sa-plan-pill--premium {
+  background: rgba(245, 158, 11, 0.12);
+  color: #fcd34d;
+  border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+.sa-pay-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 12px;
+  border-radius: 99px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sa-pay-badge--ok {
+  background: rgba(16, 185, 129, 0.1);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.sa-pay-badge--err {
+  background: rgba(239, 68, 68, 0.1);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  animation: payErrBlink 2.5s ease-in-out infinite;
+}
+
+@keyframes payErrBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
+
+/* ── Page ── */
+.clientes-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── Toolbar ── */
+.clientes-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.clientes-search {
+  flex: 1;
+  max-width: 360px;
+}
+
+/* ─────────────────────────────────────────────
+   TABELA CRM
+───────────────────────────────────────────── */
+.clientes-table-wrapper {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.clientes-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Cabeçalho */
+.clientes-table th {
+  text-align: left;
+  padding: 14px 16px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+  white-space: nowrap;
+}
+
+/* Células */
+.clientes-table td {
+  padding: 12px 16px;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.clientes-table tr:last-child td { border-bottom: none; }
+
+/* ── Linha clicável ── */
+.clientes-table__row {
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.clientes-table__row:hover td {
+  background: rgba(139, 92, 246, 0.05);
+}
+
+/* Linha com prêmio pendente — highlight sutil dourado */
+.clientes-table__row--premio td {
+  background: rgba(234, 179, 8, 0.03);
+}
+.clientes-table__row--premio:hover td {
+  background: rgba(234, 179, 8, 0.07);
+}
+
+/* Colunas auxiliares */
+.clientes-table__tel  { color: var(--text-secondary); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+.clientes-table__date { color: var(--text-muted); }
+.clientes-table__empty {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 40px 16px !important;
+  font-size: 0.875rem;
+}
+
+/* ── Célula de nome ── */
+.cliente-nome-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Avatar pequeno na tabela */
+.cliente-avatar-sm {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--gradient-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.cliente-nome {
+  font-weight: 600;
+  transition: color 0.15s ease;
+}
+.clientes-table__row:hover .cliente-nome {
+  color: var(--accent-light);
+}
+
+/* ── Badge VIP (coroa) ── */
+.badge-vip {
+  font-size: 0.9rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 4px rgba(234, 179, 8, 0.6));
+  animation: vipPulse 3s ease-in-out infinite;
+}
+
+.badge-vip--lg {
+  font-size: 1.1rem;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+@keyframes vipPulse {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(234, 179, 8, 0.5)); }
+  50%       { filter: drop-shadow(0 0 10px rgba(234, 179, 8, 0.9)); }
+}
+
+/* ── Total gasto ── */
+.cliente-gasto {
+  color: var(--status-confirmado);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.cliente-gasto--vip {
+  color: #eab308; /* dourado para VIPs */
+  text-shadow: 0 0 8px rgba(234, 179, 8, 0.4);
+}
+
+/* ─────────────────────────────────────────────
+   FIDELIDADE — ProgressBar
+───────────────────────────────────────────── */
+.fidelidade-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 160px;
+}
+
+.fidelidade-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+  min-width: 30px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fidelidade-label--gold {
+  color: #eab308;
+  text-shadow: 0 0 8px rgba(234, 179, 8, 0.5);
+}
+
+/* Track da barra */
+.fidelidade-track {
+  flex: 1;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 99px;
+  overflow: hidden;
+  min-width: 60px;
+}
+
+.fidelidade-track--lg {
+  height: 10px;
+  flex: 1;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+
+/* Fill padrão — gradiente roxo */
+.fidelidade-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fidelidade-fill--default {
+  background: var(--gradient-main);
+}
+
+/* Fill âmbar (70–99%) */
+.fidelidade-fill--amber {
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+  box-shadow: 0 0 6px rgba(245, 158, 11, 0.5);
+}
+
+/* Fill dourado/neon (100%) — meta atingida! */
+.fidelidade-fill--gold {
+  background: linear-gradient(90deg, #eab308, #fde047, #10b981);
+  box-shadow: 0 0 10px rgba(234, 179, 8, 0.7);
+  animation: goldShimmer 2s linear infinite;
+}
+
+@keyframes goldShimmer {
+  0%   { background-position: 0%   50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* Tag "Resgatar Prêmio" */
+.fidelidade-premio {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #eab308;
+  background: rgba(234, 179, 8, 0.12);
+  border: 1px solid rgba(234, 179, 8, 0.35);
+  white-space: nowrap;
+  animation: premioGlow 2s ease-in-out infinite;
+}
+
+@keyframes premioGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0); }
+  50%       { box-shadow: 0 0 8px 2px rgba(234, 179, 8, 0.4); }
+}
+
+/* ─────────────────────────────────────────────
+   MODAL — Perfil do Cliente
+───────────────────────────────────────────── */
+.cliente-detalhe-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cliente-avatar-lg {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--gradient-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: white;
+  flex-shrink: 0;
+}
+
+/* Bloco de fidelidade no modal */
+.cliente-fidelidade-modal {
+  background: rgba(234, 179, 8, 0.05);
+  border: 1px solid rgba(234, 179, 8, 0.15);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cliente-fidelidade-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.cliente-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.cliente-stat {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  text-align: center;
+}
+
+.cliente-stat-value {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.cliente-stat-label {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 2px;
+}
+
+/* Histórico */
+.cliente-historico { margin-top: 4px; }
+
+.cliente-historico h4 {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.hist-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.8rem;
+}
+
+.hist-item:last-child { border-bottom: none; }
+
+.hist-date {
+  color: var(--text-muted);
+  font-weight: 600;
+  min-width: 80px;
+}
+
+/* ─────────────────────────────────────────────
+   RESPONSIVO
+───────────────────────────────────────────── */
+@media (max-width: 768px) {
+  /* Oculta Última Visita e Fidelidade em telas menores */
+  .clientes-table th:nth-child(3),
+  .clientes-table td:nth-child(3),
+  .clientes-table th:nth-child(5),
+  .clientes-table td:nth-child(5) {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .clientes-table th:nth-child(4),
+  .clientes-table td:nth-child(4) { display: none; }
+
+  .cliente-avatar-sm { display: none; }
+
+  .cliente-stats { grid-template-columns: 1fr; }
+}
+
+/* ─────────────────────────────────────────────
+   BOTÃO RESGATAR — state machine
+───────────────────────────────────────────── */
+.btn-resgatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  font-family: var(--font);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Estado INATIVO — botão bloqueado, cinza */
+.btn-resgatar--inativo {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  cursor: not-allowed;
+}
+
+/* Estado ATIVO — roxo vibrante com glow */
+.btn-resgatar--ativo {
+  background: var(--gradient-main);
+  color: #fff;
+  box-shadow: 0 4px 20px var(--accent-glow);
+}
+
+.btn-resgatar--ativo:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px var(--accent-glow);
+}
+
+.btn-resgatar--ativo:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Estado LOADING — shimmer sobre o gradiente */
+.btn-resgatar--loading {
+  background: linear-gradient(
+    90deg,
+    rgba(139, 92, 246, 0.7) 0%,
+    rgba(6, 182, 212, 0.7) 50%,
+    rgba(139, 92, 246, 0.7) 100%
+  );
+  background-size: 200% 100%;
+  animation: btnShimmer 1.4s linear infinite;
+  cursor: wait;
+}
+
+@keyframes btnShimmer {
+  0%   { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+/* Spinner dentro do botão */
+.btn-resgatar__spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─────────────────────────────────────────────
+   TOAST GLOBAL
+───────────────────────────────────────────── */
+.clientes-toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 480px;
+  width: calc(100vw - 48px);
+  padding: 14px 22px;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+  z-index: 3000;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  animation: toastSlideUp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  text-align: center;
+}
+
+.clientes-toast--sucesso {
+  background: rgba(16, 185, 129, 0.15);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.clientes-toast--erro {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+@keyframes toastSlideUp {
+  from { opacity: 0; transform: translateX(-50%) translateY(20px) scale(0.95); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0)     scale(1); }
+}
+
